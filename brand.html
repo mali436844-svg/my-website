@@ -1,0 +1,1407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beauty Bliss - Home</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- Link to external CSS file -->
+  <link rel="stylesheet" href="store.css">
+  <style>
+
+
+
+
+.navbar-custom {
+      background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      transition: background 0.3s;
+    }
+
+    .navbar-brand {
+      font-weight: bold;
+      font-size: 1.8rem;
+      color: peachpuff !important;
+    }
+
+    .nav-link {
+      color: #fff !important;
+      margin-right: 15px;
+      transition: 0.3s;
+    }
+
+    .nav-link:hover {
+      color:yellow !important;
+    }
+
+    .btn-custom {
+      background-color: #ffc107;
+      color: #000;
+      border-radius: 25px;
+      padding: 6px 20px;
+    }
+
+    .btn-custom:hover {
+      background-color: #e0a800;
+      color: white;
+    }
+
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 1030;
+    }
+
+
+
+
+
+
+
+/* Coming Soon Banner Styles */
+.coming-soon {
+  background: linear-gradient(135deg, #ff6f61, black);
+  color: #fff;
+  padding: 4rem 2rem;
+  text-align: center;
+}
+
+.coming-soon-content h2 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.coming-soon-content p {
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+}
+
+.coming-soon-content .btn {
+  background-color: #fff;
+  color: #ff6f61;
+  padding: 0.8rem 2rem;
+  border-radius: 5px;
+  font-weight: bold;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.coming-soon-content .btn:hover {
+  background-color: #333;
+  color: #fff;
+}
+
+
+
+/* General Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+}
+
+/* Global Styles */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+h1 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+
+/* Navigation Bar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #333;
+  padding: 1rem 2rem;
+}
+
+/* Logo */
+.logo a {
+  color: #fff;
+  font-size: 1.5rem;
+  text-decoration: none;
+  font-weight: bold;
+  height: 40px; /* Adjust logo size */
+}
+
+/* Navigation Links */
+.nav-links {
+  display: flex;
+  list-style: none;
+  justify-content: flex-end;
+}
+
+.nav-links li {
+  margin-left: 1.5rem;
+}
+
+.nav-links a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 1rem;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover {
+  color: #ff6f61;
+}
+
+/* Hamburger Menu */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+}
+
+.hamburger .bar {
+  width: 25px;
+  height: 3px;
+  background-color: #fff;
+  margin: 4px 0;
+  transition: all 0.3s ease;
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+  /* Hide Navigation Links on Mobile */
+  .nav-links {
+    position: absolute;
+    top: 60px; /* Adjust based on navbar height */
+    right: 0;
+    background-color: #333;
+    flex-direction: column;
+    width: 100%;
+    text-align: center;
+    transform: translateX(100%);
+    transition: transform 0.3s ease-in-out;
+  }
+
+  .nav-links.active {
+    transform: translateX(0);
+  }
+
+  .nav-links li {
+    margin: 1rem 0;
+  }
+
+  /* Show Hamburger Menu on Mobile */
+  .hamburger {
+    display: flex;
+  }
+
+  /* Animate Hamburger to X */
+  .hamburger.active .bar:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+  }
+
+  .hamburger.active .bar:nth-child(2) {
+    opacity: 0;
+  }
+
+  .hamburger.active .bar:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -5px);
+  }
+}
+
+
+
+
+
+
+/* User Banner Styles */
+.user-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color:black;
+  color: #fff;
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 1001; /* Ensure it's above other content */
+}
+
+.user-banner p {
+  margin: 0;
+}
+
+.user-banner .close-btn {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 0 0.5rem;
+  transition: color 0.3s;
+}
+
+.user-banner .close-btn:hover {
+  color: #ffcc00;
+}
+
+
+
+
+
+/* Slide-In Animation for Mobile Menu */
+.nav-links {
+  display: flex;
+  list-style: none;
+}
+
+/* Slide-In Banner Styles */
+.slide-in-banner {
+  position: fixed;
+  top: -100px; /* Start off-screen */
+  left: 0;
+  right: 0;
+  background-color: #ff6f61;
+  color: #fff;
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+  text-align: center;
+  z-index: 1001; /* Ensure it's above other content */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  animation: slideIn 1s ease-out forwards;
+}
+
+@keyframes slideIn {
+  from {
+    top: -100px; /* Start off-screen */
+  }
+  to {
+    top: 0; /* Slide into view */
+  }
+}
+
+.slide-in-banner p {
+  margin: 0;
+}
+
+.slide-in-banner .close-btn {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 0 0.5rem;
+  transition: color 0.3s;
+}
+
+.slide-in-banner .close-btn:hover {
+  color: #ffcc00;
+}
+
+
+@media (max-width: 768px) {
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background-color: black;
+    padding: 1rem;
+    transform: translateX(-100%);
+    transition: transform 0.3s;
+  }
+
+  .nav-links.active {
+    display: flex;
+    transform: translateX(0);
+  }
+}
+
+/* Navigation Bar Styles */
+
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color:rgba(0, 0, 0, 0.712);
+  padding: 1rem 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo img {
+  height: 50px;
+  width: auto;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+}
+
+.nav-links a {
+  position: relative;
+  color: #fff;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  background-color: gray;
+  bottom: -5px;
+  left: 0;
+  transition: width 0.3s;
+}
+
+.nav-links a:hover {
+  color: gray;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: opacity 0.3s, transform 0.3s;
+}
+
+.dropdown:hover .dropdown-menu {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hamburger {
+  display: none;
+  color: #fff;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+.hamburger.active {
+  transform: rotate(90deg);
+}
+
+
+
+
+nav .logo a {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #fff;
+}
+
+nav .nav-links {
+  list-style: none;
+  display: flex;
+}
+
+nav .nav-links li {
+  margin-left: 1.5rem;
+}
+
+nav .nav-links a {
+  color: #fff;
+  transition: color 0.3s;
+}
+
+nav .nav-links a:hover {
+  color: black;
+}
+
+.hamburger {
+  display: none;
+  color: #fff;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+/* Hero Section */
+.hero {
+  background: url("https://img.freepik.com/free-photo/cute-tender-redhead-girlfriend-making-romantic-glances-flirting-giggling-sweet-holding-hands_1258-142257.jpg?uid=R196592376&ga=GA1.1.1373504999.1744897684&semt=ais_hybrid&w=740") no-repeat center center/cover;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #fff;
+} 
+ 
+
+/* Existing Styles */
+/* ... */
+
+/* Product Section */
+.products {
+  padding: 2rem;
+  text-align: center;
+  background-color: #fff;
+}
+
+.products h2 {
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  color: #333;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  padding: 1rem;
+}
+
+.product-card {
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 1rem;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.product-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.product-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.product-card h3 {
+  font-size: 1.25rem;
+  margin: 1rem 0 0.5rem;
+  color: #333;
+}
+
+.product-card .price {
+  font-size: 1.1rem;
+  color: black;
+  font-weight: bold;
+}
+
+.product-card .rating {
+  margin: 0.5rem 0;
+  color: black;
+}
+
+.product-card .rating .reviews {
+  color: #777;
+  font-size: 0.9rem;
+}
+
+.product-card .btn {
+  width: 100%;
+  padding: 0.5rem;
+  margin-top: 1rem;
+  background-color: gray;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.4s;
+}
+
+.product-card .btn:hover {
+  background-color: black;
+}
+
+
+/* Blog Section Styles */
+.blog {
+  padding: 2rem;
+  text-align: center;
+  background-color: #f9f9f9;
+}
+
+.blog h2 {
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  color: #333;
+}
+
+.blog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  padding: 1rem;
+}
+
+.blog-post {
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.blog-post:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.blog-post img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 1rem;
+}
+
+.blog-post h3 {
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+  color: #333;
+}
+
+.blog-post .date {
+  font-size: 0.9rem;
+  color: #777;
+  margin-bottom: 1rem;
+}
+
+.blog-post .excerpt {
+  font-size: 0.95rem;
+  color: #555;
+  margin-bottom: 1rem;
+}
+
+.blog-post .btn {
+  background-color: gray;
+  color: #fff;
+  padding: 0.5rem 1rem;
+  border-radius: 5px;
+  transition: background-color 0.3s;
+}
+
+.blog-post .btn:hover {
+  background-color: black;
+}
+
+
+
+
+
+/* Testimonials Section */
+.testimonials {
+  padding: 2rem;
+  text-align: center;
+  background-color: #f9f9f9;
+}
+
+.testimonials h2 {
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  color: #333;
+}
+
+.testimonial-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  padding: 1rem;
+}
+
+.testimonial-card {
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.testimonial-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.testimonial-card .quote {
+  font-size: 1rem;
+  color: #555;
+  font-style: italic;
+  margin-bottom: 1rem;
+}
+
+.testimonial-card .author {
+  font-size: 0.9rem;
+  color: black;
+  font-weight: bold;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Animations for Testimonials */
+.testimonial-card {
+  opacity: 0;
+  animation: fadeInUp 0.5s ease-in-out forwards;
+}
+
+.testimonial-card:nth-child(1) {
+  animation-delay: 0.2s;
+}
+
+.testimonial-card:nth-child(2) {
+  animation-delay: 0.4s;
+}
+
+.testimonial-card:nth-child(3) {
+  animation-delay: 0.6s;
+}
+
+
+.product-card {
+  opacity: 0;
+  animation: fadeInUp 0.5s ease-in-out forwards;
+/* Mobile Menu Toggle */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+}
+
+.menu-toggle .bar {
+  width: 25px;
+  height: 3px;
+  background-color: white;
+  margin: 4px 0;
+  transition: all 0.3s ease;
+}
+}
+
+.product-card:nth-child(1) {
+  animation-delay: 0.2s;
+}
+
+.product-card:nth-child(2) {
+  animation-delay: 0.4s;
+}
+
+.product-card:nth-child(3) {
+  animation-delay: 0.6s;
+}
+
+.product-card:nth-child(4) {
+  animation-delay: 0.8s;
+}
+
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.product-card {
+  opacity: 0;
+  animation: fadeInUp 0.5s ease-in-out forwards;
+}
+
+.product-card:nth-child(1) {
+  animation-delay: 0.2s;
+}
+
+.product-card:nth-child(2) {
+  animation-delay: 0.4s;
+}
+
+.product-card:nth-child(3) {
+  animation-delay: 0.6s;
+}
+
+.product-card:nth-child(4) {
+  animation-delay: 0.8s;
+}
+
+.hero-content h1 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.hero-content p {
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+}
+
+.btn {
+  background-color: gray;
+  color: #fff;
+  padding: 0.8rem 2rem;
+  border-radius: 5px;
+  transition: background-color 0.3s;
+}
+
+.btn:hover {
+  background-color: black;
+}
+
+/* Footer */
+footer {
+  background-color: #333;
+  color: #fff;
+  padding: 2rem 0;
+  text-align: center;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+}
+
+.footer-section {
+  margin: 1rem;
+}
+
+.footer-section h3 {
+  margin-bottom: 1rem;
+}
+
+.social-icons a {
+  color: #fff;
+  margin: 0 0.5rem;
+  font-size: 1.2rem;
+  transition: color 0.3s;
+}
+
+.social-icons a:hover {
+  color: #ff6f61;
+}
+
+.footer-bottom {
+  margin-top: 1rem;
+  border-top: 1px solid #444;
+  padding-top: 1rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .hamburger {
+    display: block;
+  }
+  @keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.hero-content {
+  animation: fadeIn 2s ease-in-out;
+}
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    background-color: #ff6f61;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .nav-links li {
+    margin: 1rem 0;
+    text-align: center;
+  }
+}
+
+
+  </style>
+
+
+
+</head>
+<!-- Small Banner -->
+<div class="user-banner">
+  <br>
+  <p> Special Offer: Get 20% off on all products! Use code <strong>BEAUTY20</strong> at checkout.</p>
+  <button class="close-btn" onclick="closeBanner()">&times;</button>
+</div>
+<body> 
+
+
+<!-- Navbar with Centered Logo -->
+<nav class="navbar navbar-light bg-light">
+  <div class="container d-flex justify-content-center">
+      <a class="navbar-brand" href="#">
+          <img src="https://i.postimg.cc/bN0ykwFS/Whats-App-Image-2025-04-18-at-09-59-14-7afef1da-removebg-preview.png" alt="Logo" width="110" height="120">
+      </a>
+  </div>
+</nav>
+
+
+  <!-- 🌟 Fancy Header -->
+  <nav class="navbar navbar-expand-lg navbar-custom sticky-nav">
+    <div class="container">
+      <a class="navbar-brand" href="#">𝐀𝐅 𝐂𝐨𝐬𝐦𝐞𝐭𝐢𝐜𝐬  </a>
+      
+      <button class="navbar-toggler text-white border-white" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+  
+
+    <div class="collapse navbar-collapse justify-content-end" id="navbarContent">
+      <ul class="navbar-nav mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Features</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Pricing</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+      </ul>
+      <div class="ms-lg-3 mt-2 mt-lg-0 d-flex gap-2">
+        <a href="#" class="btn btn-outline-light btn-sm">Login</a>
+        
+      </div>
+    </div>
+  </div>
+</nav>
+               
+           
+        </div>
+    </div>
+</nav>
+</body>
+
+  
+    </div>
+  </header>
+  
+
+
+  
+
+
+    </div>
+  </nav>
+
+
+
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Welcome to Beauty Bliss</h1>
+      <p>Discover the best beauty products for your skin and hair.</p>
+      <a href="shop.html" class="btn">Shop Now</a>
+    </div>
+
+    
+
+  </section>
+<style>
+  /* Hover effect */
+  .card {
+      transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+  }
+
+  .card:hover {
+      transform: scale(1.05);
+      box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.2);
+  }
+</style>
+
+
+
+
+
+
+<!-- Order Modal -->
+<div class="modal fade" id="orderModal" tabindex="-1" aria-labelledby="orderModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="orderModalLabel">Place Your Order</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form id="orderForm">
+          <div class="mb-3">
+            <label for="clientName" class="form-label">Name</label>
+            <input type="text" class="form-control" id="clientName" required>
+          </div>
+          <div class="mb-3">
+            <label for="clientAddress" class="form-label">Address</label>
+            <input type="text" class="form-control" id="clientAddress" required>
+          </div>
+          <div class="mb-3">
+            <label for="productName" class="form-label">Product</label>
+            <input type="text" class="form-control" id="productName" readonly>
+          </div>
+          <button type="submit" class="btn btn-success">Place Order</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Featured Products Section (No Cards) -->
+<div class="container py-5">
+  <h2 class="text-center fw-bold mb-5">Featured Products</h2>
+
+  <div class="row g-4 text-center align-items-center">
+    
+    <!-- Product 1 -->
+    <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+      <img src="https://img.freepik.com/free-photo/female-grey-shirt-bright-blue-jeans-holding-white-card_140725-25464.jpg?uid=R196592376&ga=GA1.1.1373504999.1744897684&semt=ais_hybrid&w=740" class="img-fluid rounded mb-3" alt="Facewash">
+      <h5 class="fw-bold">Facewash</h5>
+      <p>Gentle and effective formula for daily cleansing.</p>
+      <p class="text-danger fw-semibold">$29.99</p>
+      <p class="text-warning">⭐⭐⭐⭐⭐ (4.8)</p>
+      <a href="#" class="btn btn-outline-primary px-4" onclick="openOrderModal('Facewash')">Add to Cart</a>
+    </div>
+
+    <!-- Product 2 -->
+    <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+      <img src="https://www.dermstore.com/images?url=https://blogscdn.thehut.net/app/uploads/sites/1160/2017/01/191203_Face_Serums_001_750x450.jpg&auto=avif&width=500&height=282&fit=crop" class="img-fluid rounded mb-3" alt="Moisturizer">
+      <h5 class="fw-bold">Moisturizer</h5>
+      <p>Keeps your skin hydrated and glowing all day.</p>
+      <p class="text-danger fw-semibold">$39.99</p>
+      <p class="text-warning">⭐⭐⭐⭐☆ (4.2)</p>
+      <a href="#" class="btn btn-outline-primary px-4" onclick="openOrderModal('Moisturizer')">Add to Cart</a>
+    </div>
+
+    <!-- Product 3 -->
+    <div class="col-md-6 col-lg-4 mx-md-auto" data-aos="fade-up" data-aos-delay="300">
+      <img src="https://www.dermstore.com/images?url=https://blogscdn.thehut.net/app/uploads/sites/1160/2017/01/191203_Face_Serums_001_750x450.jpg&auto=avif&width=500&height=282&fit=crop" class="img-fluid rounded mb-3" alt="Cleanser">
+      <h5 class="fw-bold">Cleanser</h5>
+      <p>Refresh and deeply cleanse your pores naturally.</p>
+      <p class="text-danger fw-semibold">$49.99</p>
+      <p class="text-warning">⭐⭐⭐⭐⭐ (5.0)</p>
+      <a href="#" class="btn btn-outline-primary px-4" onclick="openOrderModal('Cleanser')">Add to Cart</a>
+    </div>
+
+  </div>
+</div>
+
+
+
+<!-- Blog Section -->
+<div class="container py-5">
+  <h2 class="text-center fw-bold mb-5">Latest Blog Posts</h2>
+
+  <div class="row g-4">
+    
+    <!-- Blog Post 1 -->
+    <div class="col-md-6 col-lg-4">
+      <div class="p-3 border rounded-3 h-100 bg-light blog-box transition" data-aos="fade-up" data-aos-delay="100">
+        <img src="https://source.unsplash.com/500x300/?skincare" class="img-fluid rounded mb-3" alt="Blog Image 1">
+        <h5 class="fw-bold">5 Skincare Tips for Glowing Skin</h5>
+        <p class="text-muted small mb-2">By Admin | May 20, 2025</p>
+        <p>Discover top tips and tricks to maintain glowing skin every day using natural ingredients.</p>
+        <a href="#" class="text-primary fw-semibold text-decoration-none">Read More →</a>
+      </div>
+    </div>
+
+    <!-- Blog Post 2 -->
+    <div class="col-md-6 col-lg-4">
+      <div class="p-3 border rounded-3 h-100 bg-light blog-box transition" data-aos="fade-up" data-aos-delay="200">
+        <img src="https://source.unsplash.com/500x300/?beauty,makeup" class="img-fluid rounded mb-3" alt="Blog Image 2">
+        <h5 class="fw-bold">Top 10 Makeup Products of 2025</h5>
+        <p class="text-muted small mb-2">By BeautyBliss | May 18, 2025</p>
+        <p>We review the best makeup products trending this year — from foundations to lip glosses.</p>
+        <a href="#" class="text-primary fw-semibold text-decoration-none">Read More →</a>
+      </div>
+    </div>
+
+    <!-- Blog Post 3 -->
+    <div class="col-md-6 col-lg-4">
+      <div class="p-3 border rounded-3 h-100 bg-light blog-box transition" data-aos="fade-up" data-aos-delay="300">
+        <img src="https://source.unsplash.com/500x300/?spa,relaxation" class="img-fluid rounded mb-3" alt="Blog Image 3">
+        <h5 class="fw-bold">How to Build a Spa Day at Home</h5>
+        <p class="text-muted small mb-2">By Editor | May 15, 2025</p>
+        <p>Create a soothing spa atmosphere in your own home using simple tools and techniques.</p>
+        <a href="#" class="text-primary fw-semibold text-decoration-none">Read More →</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+
+
+
+ 
+              
+                  
+              
+                
+              
+              
+    
+
+<style>
+  /* Hover effect */
+  .card {
+      transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+  }
+
+  .card:hover {
+      transform: scale(1.05);
+      box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.2);
+  }
+</style>
+<head>
+
+<body>
+
+  <div class="container mt-5">
+    <h2 class="text-center mb-4" data-aos="fade-down"> Our Latest Blogs</h2>
+    <div class="row">
+  </body>
+ 
+
+
+
+ 
+  
+
+<!-- Coming Soon Banner -->
+<section class="coming-soon">
+  <div class="coming-soon-content">
+    <h2>New Collection Coming Soon!</h2>
+    <p>Stay tuned for our exciting new beauty products launching next month.</p>
+    <a href="#" class="btn">Notify Me</a>
+  </div>
+</section>
+
+
+  <!-- Testimonials Section -->
+  <section class="testimonials">
+    <h2>What Our Customers Say</h2>
+    <div class="testimonial-grid">
+      <!-- Testimonials -->
+    </div>
+  </section>
+
+  
+
+
+
+
+
+<!-- Testimonials Section -->
+<section class="testimonials">
+  
+  <div class="testimonial-grid">
+    <!-- Testimonial 1 -->
+    <div class="testimonial-card">
+      <p class="quote">"This is the best beauty product I've ever used! My skin feels amazing."</p>
+      <p class="author">- Jane Doe</p>
+    </div>
+
+    <!-- Testimonial 2 -->
+    <div class="testimonial-card">
+      <p class="quote">"I love the hydrating moisturizer. It's perfect for my dry skin."</p>
+      <p class="author">- John Smith</p>
+    </div>
+
+    <!-- Testimonial 3 -->
+    <div class="testimonial-card">
+      <p class="quote">"The glow serum is a game-changer. Highly recommend it!"</p>
+      <p class="author">- Emily Johnson</p>
+    </div>
+  </div>
+</section>
+
+
+<style>
+  /* Chat button */
+  .chat-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+  }
+
+  /* Chat box */
+  .chat-box {
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            width: 300px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+            display: none;
+            flex-direction: column;
+        }
+
+        .chat-header {
+            background: #007bff;
+            color: white;
+            padding: 10px;
+            text-align: center;
+            font-weight: bold;
+            border-radius: 10px 10px 0 0;
+        }
+        .chat-body {
+            height: 250px;
+            overflow-y: auto;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-input {
+            display: flex;
+            border-top: 1px solid #ddd;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 0 0 0 10px;
+            outline: none;
+        }
+        .chat-input button {
+            background: #007bff;
+            color: rgb(255, 255, 255);
+            border: none;
+            padding: 10px;
+            border-radius: 0 0 10px 0;
+            cursor: pointer;
+        }
+
+        /* Message styles */
+        .message {
+            max-width: 70%;
+            padding: 8px 12px;
+            margin: 5px 0;
+            border-radius: 10px;
+            font-size: 14px;
+        }
+        .user-message {
+            background: #007bff;
+            color: white;
+            align-self: flex-end;
+        }
+
+        .client-message {
+            background: #f1f1f1;
+            color: black;
+            align-self: flex-start;
+        }
+    </style>
+    <!-- Chat Button -->
+<button class="chat-btn" onclick="toggleChat()">💬 Chat</button>
+
+<!-- Chat Box -->
+<div class="chat-box" id="chatBox">
+    <div class="chat-header">Live Chat <span onclick="toggleChat()" style="float: right; cursor: pointer;">❌</span></div>
+    <div class="chat-body" id="chatBody">
+        <!-- Messages will appear here -->
+    </div>
+    <div class="chat-input">
+        <input type="text" id="chatInput" placeholder="Type a message..." onkeypress="handleKeyPress(event)">
+        <button onclick="sendMessage()">Send</button>
+    </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  
+
+
+  
+
+
+function openOrderModal(productName) {
+  var productInput = document.getElementById('productName');
+  productInput.value = productName;
+  
+  var orderModal = new bootstrap.Modal(document.getElementById('orderModal'));
+  orderModal.show();
+}
+
+document.getElementById('orderForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  
+  const name = document.getElementById('clientName').value;
+  const address = document.getElementById('clientAddress').value;
+  const product = document.getElementById('productName').value;
+  
+  // Here you can send order to server using fetch() if needed
+  
+  alert(`Order Placed!\n\nName: ${name}\nAddress: ${address}\nProduct: ${product}`);
+  
+  // Close Modal
+  var orderModal = bootstrap.Modal.getInstance(document.getElementById('orderModal'));
+  orderModal.hide();
+  
+  // Reset form
+  document.getElementById('orderForm').reset();
+});
+
+
+
+
+
+
+    function toggleChat() {
+        let chatBox = document.getElementById("chatBox");
+        chatBox.style.display = (chatBox.style.display === "none" || chatBox.style.display === "") ? "flex" : "none";
+    }
+
+    function sendMessage() {
+        let chatInput = document.getElementById("chatInput");
+        let messageText = chatInput.value.trim();
+        if (messageText === "") return;
+
+        let chatBody = document.getElementById("chatBody");
+
+        // User message
+        let userMessage = document.createElement("div");
+        userMessage.classList.add("message", "user-message");
+        userMessage.textContent = messageText;
+        chatBody.appendChild(userMessage);
+
+        // Auto-reply (for demo purposes)
+        setTimeout(() => {
+            let clientMessage = document.createElement("div");
+            clientMessage.classList.add("message", "client-message");
+            clientMessage.textContent = "Thank you for reaching out! We'll get back to you soon.";
+            chatBody.appendChild(clientMessage);
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }, 1000);
+
+        chatInput.value = "";
+        chatBody.scrollTop = chatBody.scrollHeight;
+    }
+
+    function handleKeyPress(event) {
+        if (event.key === "Enter") {
+            sendMessage();
+        }
+    }
+</script>
+
+
+
+
+
+
+  <!-- Footer -->
+   
+
+<!-- 🌟 Attractive Footer Start -->
+<footer class="footer pt-5 pb-4">
+  <div class="container text-md-start text-center">
+
+    <div class="row">
+
+      <!-- Company Branding -->
+      <div class="col-md-4 mb-4">
+        <h5 class="text-warning fw-bold">MyWebsite</h5>
+        <p>Delivering speed, style, and stability — where performance meets perfection.</p>
+        <div class="social-icons mt-3">
+          <a href="#"><i class="bi bi-facebook text-white"></i></a>
+          <a href="#"><i class="bi bi-instagram text-white"></i></a>
+          <a href="#"><i class="bi bi-twitter text-white"></i></a>
+          <a href="#"><i class="bi bi-linkedin text-white"></i></a>
+        </div>
+      </div>
+
+      <!-- Useful Links -->
+      <div class="col-md-2 mb-4">
+        <h6 class="text-uppercase fw-bold mb-3">Links</h6>
+        <p><a href="#">Home</a></p>
+        <p><a href="#">About Us</a></p>
+        <p><a href="#">Services</a></p>
+        <p><a href="#">Blog</a></p>
+      </div>
+
+      <!-- Support -->
+      <div class="col-md-2 mb-4">
+        <h6 class="text-uppercase fw-bold mb-3">Support</h6>
+        <p><a href="#">FAQs</a></p>
+        <p><a href="#">Help Center</a></p>
+        <p><a href="#">Privacy Policy</a></p>
+        <p><a href="#">Terms & Conditions</a></p>
+      </div>
+
+      <!-- Newsletter -->
+      <div class="col-md-4">
+        <h6 class="text-uppercase fw-bold mb-3">Join Our Newsletter</h6>
+        <p>Get the latest updates and offers straight to your inbox.</p>
+        <form class="d-flex">
+          
+        </form>
+      </div>
+
+    </div>
+  
+</footer>
+         
+          
+
+
+  <script src="script.js"></script>
+</body>
+</html>
